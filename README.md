@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shop Expiry Guard
 
-## Getting Started
+This is a `Next.js` starter for an expiry-tracking web app for a grocery and variety shop. It is designed to help record product batches, watch upcoming expiry dates, and keep a simple daily review list ready for shop inspections.
 
-First, run the development server:
+## Current scope
+
+- `Dashboard-first UI` for phone and desktop
+- `Batch-based stock tracking` with sample data
+- `Expiry helpers` for expired, urgent, watch, and healthy states
+- `Supabase-ready structure` for the next phase
+
+## Supabase project
+
+- Project name: `Inventra_inventory App`
+- Project ID: `slqrzmtcfvyrworpcwqg`
+- Project URL: `https://slqrzmtcfvyrworpcwqg.supabase.co`
+
+## Setup steps
+
+1. Copy `.env.example` to `.env.local`.
+2. In the Supabase dashboard, open `Connect` and copy your `publishable key` into `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+3. In the Supabase SQL editor, run [supabase/schema.sql](/E:/Dev/Store/shop-expiry-app/supabase/schema.sql:1).
+4. For email alerts, add `ALERT_EMAIL_FROM` and `ALERT_EMAIL_TO` to `.env.local`,
+   plus SMTP settings using either `SMTP_URL` or `SMTP_HOST`/`SMTP_PORT`/`SMTP_USER`/`SMTP_PASS`.
+   For Gmail, use an App Password.
+5. For SMS alerts, add `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `ALERT_SMS_FROM`, and `ALERT_SMS_TO`.
+6. Start the app with `npm run dev`.
+7. After Auth is enabled, create accounts for you and your dad so both of you become inventory members.
+
+## Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Suggested next build steps
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Add `Supabase Auth` pages for sign in and sign up.
+2. Replace the demo dashboard data with real queries from `products`, `product_batches`, and `expiring_batches`.
+3. Build forms for adding stock, editing batches, and marking removed items.
+4. Add daily reminder jobs for email, WhatsApp, or SMS alerts.
 
-## Learn More
+## Key files
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/page.tsx`: dashboard-style homepage
+- `src/lib/demo-data.ts`: mock shop and batch data
+- `src/lib/expiry.ts`: expiry calculation helpers
+- `src/lib/supabase/*`: Supabase clients and proxy helpers
+- `src/types/database.ts`: starter database types
+- `supabase/schema.sql`: initial inventory database schema
