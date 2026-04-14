@@ -18,14 +18,19 @@ This is a `Next.js` starter for an expiry-tracking web app for a grocery and var
 ## Setup steps
 
 1. Copy `.env.example` to `.env.local`.
-2. In the Supabase dashboard, open `Connect` and copy your `publishable key` into `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
-3. In the Supabase SQL editor, run [supabase/schema.sql](/E:/Dev/Store/shop-expiry-app/supabase/schema.sql:1).
+2. In the Supabase dashboard, open `Connect` and copy:
+   - `Project URL` into `NEXT_PUBLIC_SUPABASE_URL`
+   - `Publishable key` into `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   - `service_role` key into `SUPABASE_SERVICE_ROLE_KEY`
+3. In the Supabase SQL editor, run `supabase/schema.sql`.
 4. For email alerts, add `ALERT_EMAIL_FROM` and `ALERT_EMAIL_TO` to `.env.local`,
    plus SMTP settings using either `SMTP_URL` or `SMTP_HOST`/`SMTP_PORT`/`SMTP_USER`/`SMTP_PASS`.
    For Gmail, use an App Password.
 5. For SMS alerts, add `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `ALERT_SMS_FROM`, and `ALERT_SMS_TO`.
-6. Start the app with `npm run dev`.
-7. After Auth is enabled, create accounts for you and your dad so both of you become inventory members.
+6. Set `INVENTRA_ADMIN_API_KEY` to protect sensitive maintenance routes (`/api/alerts/sync` and `/api/debug/inventory`).
+7. For personal deployment on the public internet, set `INVENTRA_APP_USERNAME` and `INVENTRA_APP_PASSWORD` to enable app-wide Basic Auth.
+8. Start the app with `npm run dev`.
+9. After Auth is enabled, create accounts for you and your dad so both of you become inventory members.
 
 ## Run locally
 

@@ -1,7 +1,14 @@
 import { createAdminClient, hasSupabaseAdminAccess } from "@/lib/supabase/admin";
 import { NextResponse } from "next/server";
+import { requireAdminApiKey } from "@/lib/api-auth";
 
-export async function GET() {
+export async function GET(request: Request) {
+  const unauthorizedResponse = requireAdminApiKey(request);
+
+  if (unauthorizedResponse) {
+    return unauthorizedResponse;
+  }
+
   if (!hasSupabaseAdminAccess()) {
     return NextResponse.json(
       { error: "Supabase admin access required" },
